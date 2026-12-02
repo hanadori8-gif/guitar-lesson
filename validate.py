@@ -57,12 +57,6 @@ chk('.d-char-img にfloatYがある',
 chk('.d-char-bg CSS 存在',
     '.d-char-bg{' in html,
     '.d-char-bg CSS を追加してください')
-chk('.stage-bg-grid CSS 存在',
-    '.stage-bg-grid{' in html,
-    '.stage-bg-grid CSS を追加してください')
-chk('.stage-bg-card CSS 存在',
-    '.stage-bg-card{' in html,
-    '.stage-bg-card CSS を追加してください')
 
 # ── HTML構造 ──
 print('\n[HTML構造]')
@@ -94,10 +88,6 @@ chk('CHARS 配列存在',
     'const CHARS = [' in html)
 chk('STAGE_BKGS 配列存在',
     'const STAGE_BKGS = [' in html)
-chk('selectChar 関数存在',
-    'function selectChar(' in html)
-chk('selectStageBg 関数存在',
-    'function selectStageBg(' in html)
 chk('stage_bg_ localStorage使用',
     "localStorage.getItem('stage_bg_'" in html or 'stage_bg_' in html)
 chk('_activeChar でサイズ取得',
@@ -117,13 +107,8 @@ bkgs_count = len([x for x in m_bkgs])
 warn(f'STAGE_BKGS エントリが1件以上ある ({bkgs_count} 件)',
      bkgs_count >= 1)
 
-# ── ご褒美パネル ──
-print('\n[ご褒美パネル]')
-chk('「ステージ」アコーディオンが存在 (「エリア」ではない)',
-    '<span>ステージ</span>' in html,
-    'エリア → ステージ にリネームしてください')
-chk('stage-bg-grid が使われている',
-    'stage-bg-grid' in html)
+# (2026-12-02) ご褒美パネルの「ステージ」切り替え・selectChar/selectStageBg・.stage-bg-* は
+# 機能ごと廃止済みのためチェックを削除。
 
 # ── 最終判定 ──
 print('\n' + '=' * 55)
