@@ -2037,7 +2037,7 @@ async function _autoRecordOverdueLessonsInner() {
 
 // 次回予約は1人1件しか持てないので、2件目以降の予約はカレンダー(teacher_events)に直接入る。
 // それらは上の自動記録(next_lesson_atだけを見る)の対象外で、レッスンが終わっても来訪記録が
-// 付かず、いきもの解放のレッスン回数に入らなかった(2026-11-18、杉原さん等で発覚)。
+// 付かず、いきもの解放のレッスン回数に入らなかった(2026-11-18に発覚)。
 // 日付が過ぎた生徒つきの予定で、同じ家族(親子ペア)にその日の来訪記録が無いものに記録を付ける。
 // 休んだ日の予定は先生がカレンダーから消す運用(teacher_eventsにはキャンセルの印が無い)。
 // 最初は11/1以降だけを対象にしたが、2026-11-19に先生の判断で過去分(7月〜10月の79件)も全部記録することにした。
@@ -2153,7 +2153,7 @@ function renderMonthSummary() {
   const setHours = (fam, d, h) => { if (!(h > 0)) return; const k = fam + '|' + d; hoursByKey.set(k, Math.max(hoursByKey.get(k) || 0, h)); };
   const hoursOf = (fam, d) => hoursByKey.get(fam + '|' + d) || 1;
   // 生徒ごとの上乗せ（送迎代など）。1回のレッスンごとに足す。from以降の日付だけ対象
-  const LESSON_EXTRAS = { '1e5aaa22-5174-473d-9da5-c72035bf4c10': { from: '2026-11-09', extra: 2000 } }; // 杉原さん: 送迎代
+  const LESSON_EXTRAS = { '1e5aaa22-5174-473d-9da5-c72035bf4c10': { from: '2026-11-09', extra: 2000 } }; // 上乗せ料金（送迎代など）
   const extraOf = (fam, d) => { const x = LESSON_EXTRAS[fam]; return x && d >= x.from ? x.extra : 0; };
   const amountOf = (fam, d) => Math.round(hoursOf(fam, d) * lessonFee) + extraOf(fam, d);
   let extraTotal = 0;
