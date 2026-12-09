@@ -2857,7 +2857,16 @@ async function _checkScheduleConflict(dateStr, startTime, endTime, excludeStuden
     return newStart < e2 && s2 < newEnd;
   }) || null;
 }
+// 保存ボタンの二度押し(スマホのタップが2回届く等)で保存処理が同時に2本走ると、
+// 「退避済みか」の確認がどちらも通ってしまい、前の予約が2件ずつ入っていた(2026-12-09 実データで発生)。
+// 処理中は次の保存を受け付けない。
+let _calSaving = false;
 async function _calSaveForm(defaultDate) {
+  if (_calSaving) return;
+  _calSaving = true;
+  try { await _calSaveFormInner(defaultDate); } finally { _calSaving = false; }
+}
+async function _calSaveFormInner(defaultDate) {
   if (_calFormMode === 'student') {
     if (!_calFormStudentId) { toast('生徒を選択してください'); return; }
     const isAllDay = document.getElementById('_calAllDayChk')?.checked;
